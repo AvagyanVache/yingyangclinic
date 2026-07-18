@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Բժշկուհի Քրիստինա Ավագյանի աշխատատեղ — Ին Յան Կլինիկա</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0D1B2A;
+    --ivory: #F5F0E8;
+    --ivory-dark: #EAE3D5;
+    --jade: #7BAF9E;
+    --jade-dark: #5A9082;
+    --jade-light: #A8CCBF;
+    --gold: #C9A84C;
+    --gold-light: #E2C97E;
+    --text-main: #1C2B3A;
+    --text-muted: #5A6D7C;
+    --white: #FFFFFF;
+    --danger: #B5533C;
+    --danger-light: #D98A73;
+      
+.restriction-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--ivory);
+  border: 1px solid var(--ivory-dark);
+  padding: 0.4rem 0.4rem 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  margin: 0.3rem 0.4rem 0.3rem 0;
+}
+.restriction-chip button {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0 0.2rem;
+}
+.restriction-chip button:hover { color: var(--danger-light); }
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--ivory);
+    color: var(--text-main);
+    min-height: 100vh;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--ink);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 30px; height: 30px; }
+  .brand span {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .brand-tag { color: rgba(255,255,255,0.5); font-size: 0.75rem; letter-spacing: 0.05em; }
+  #logout-btn {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.7);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  #logout-btn:hover { color: var(--white); border-color: rgba(255,255,255,0.5); }
+
+  .page { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem; }
+
+  /* LOGIN */
+  #loginSection {
+    max-width: 380px;
+    margin: 8vh auto 0;
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(13,27,42,0.08);
+    border: 1px solid var(--ivory-dark);
+  }
+  #loginSection h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  #loginSection p { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
+  #loginSection input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--jade-light);
+    border-radius: 3px;
+    margin-bottom: 0.9rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+  }
+  #loginSection input:focus { outline: none; border-color: var(--jade); }
+  #login-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    padding: 0.8rem;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  #login-btn:hover { background: var(--gold-light); }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    padding: 1.8rem;
+    border-radius: 6px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 16px rgba(13,27,42,0.05);
+    border: 1px solid var(--ivory-dark);
+  }
+  .card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--ink);
+    margin-bottom: 1.2rem;
+  }
+
+  /* BLOCK SCHEDULE FORM */
+  .block-row { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; }
+  .block-row input, .block-row select {
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--jade-light);
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 0.85rem;
+  }
+  .btn {
+    background: var(--jade);
+    color: var(--white);
+    border: none;
+    padding: 0.65rem 1.3rem;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--jade-dark); }
+  .btn-ghost {
+    background: none;
+    border: 1px solid var(--jade-light);
+    color: var(--jade-dark);
+    padding: 0.55rem 1.1rem;
+    border-radius: 3px;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-bottom: 1rem;
+  }
+  .btn-ghost:hover { background: var(--ivory); }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+  th {
+    background: var(--ink);
+    color: var(--white);
+    text-align: left;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.8rem;
+  }
+  th:first-child { border-radius: 4px 0 0 0; }
+  th:last-child { border-radius: 0 4px 0 0; }
+  td { padding: 0.8rem; border-bottom: 1px solid var(--ivory-dark); font-size: 0.88rem; vertical-align: top; }
+  tr:hover td { background: var(--ivory); }
+  .cancel-btn {
+    background: none;
+    border: 1px solid var(--danger-light);
+    color: var(--danger);
+    padding: 0.4rem 0.8rem;
+    border-radius: 3px;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .cancel-btn:hover { background: var(--danger); color: var(--white); }
+  .empty-state { text-align: center; color: var(--text-muted); padding: 2rem; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="20" cy="20" r="18" fill="#F5F0E8"/>
+      <path d="M20 2 A18 18 0 0 1 20 38 A9 9 0 0 1 20 20 A9 9 0 0 0 20 2Z" fill="#0D1B2A"/>
+      <circle cx="20" cy="11" r="3.5" fill="#0D1B2A"/>
+      <circle cx="20" cy="29" r="3.5" fill="#F5F0E8"/>
+    </svg>
+    <span>Ին Յան Կլինիկա</span>
+    <span class="brand-tag">— Բժշկուհու ախշատատեղ</span>
+  </div>
+  <button id="logout-btn" onclick="location.reload()" style="display:none;">Դուրս գալ</button>
+</div>
+
+<div class="page">
+
+  <div id="loginSection">
+    <h2>Բարի վերադարձ</h2>
+    <p>Լրացրեք ձեր տվյալները</p>
+    <input type="email" id="email" placeholder="Email">
+<div style="position:relative; margin-bottom:0.9rem;">
+  <input type="password" id="password" placeholder="Password" style="width:100%; padding:0.75rem; padding-right:2.5rem; border:1px solid var(--jade-light); border-radius:3px; font-family:inherit; font-size:0.9rem; margin-bottom:0;">
+  <button type="button" onclick="togglePasswordVisibility()" style="position:absolute; right:0.6rem; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; padding:0.2rem; color:var(--text-muted);">
+    <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+  </button>
+</div>    <button id="login-btn" onclick="login()">Առաջ</button>
+  </div>
+
+  <div id="dashboardSection" style="display:none;">
+
+   <div class="card">
+  <h2>Ընտրել կլինիկայի չգործող ժամերը կամ օրերը</h2>
+  <div class="block-row">
+    <input type="date" id="block-date" onchange="loadRestrictionsForDate(this.value)">
+    <select id="block-time">
+      <option value="ALL">Փակել ամբողջ օրը </option>
+    </select>
+    <button class="btn" onclick="blockSchedule()">Առաջ</button>
+  </div>
+  <div id="restrictions-list" style="margin-top:1rem;"></div>
+</div>
+
+    <div class="card">
+      <h2>Գրանցված հաճախորդներ</h2>
+      <button class="btn-ghost" onclick="loadBookings()">Թարմացնել ցանկը</button>
+      <table>
+        <thead>
+          <tr>
+            <th>Օր և Ժամ</th>
+            <th>Անուն ազգանուն հայրանուն</th>
+            <th>Հեռախոսահամար</th>
+            <th>Գանգատներ</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="bookingsTableBody"></tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>
